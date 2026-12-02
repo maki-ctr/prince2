@@ -202,6 +202,9 @@ tr:nth-child(even) td{background:rgba(0,0,0,.015)}
 
 .timer{font-family:'Spline Sans Mono',monospace;font-weight:500;font-size:15px;padding:5px 13px;border-radius:9px;background:var(--navy);color:#fff}
 .timer.warn{background:var(--red)}
+.timer.extra{background:var(--gold);color:#1a1206}
+.exam-paused{text-align:center;padding:48px 24px}
+.exam-timeup{border:2px solid var(--gold);background:var(--gold-soft);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px}
 .exam-nav{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin:16px 0}
 .qdot{aspect-ratio:1;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-soft);transition:all .12s}
@@ -317,17 +320,15 @@ tr:nth-child(even) td{background:rgba(0,0,0,.015)}
 /* lightbox */
 .bp-lightbox{position:fixed;inset:0;z-index:200;background:rgba(14,22,33,.9);display:none;align-items:center;justify-content:center;padding:20px;animation:fade .2s}
 .bp-lightbox.show{display:flex}
-.bp-lb-inner{position:relative;max-width:1200px;width:100%;max-height:94vh;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain}
+.bp-lb-inner{position:relative;max-width:1320px;width:100%;max-height:96vh;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;padding-top:48px}
 .bpq{width:100%;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left}
 .bpq.dark{max-width:900px;flex-shrink:0}
 .bp-lb-main{width:100%;display:flex;flex-direction:column;align-items:center;min-width:0}
 .bp-lb-side{width:100%;max-width:900px}
 @media(min-width:1100px){
-  .bp-lb-inner.with-q{max-width:1560px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start;overflow:visible}
-  .bp-lb-inner.with-q .bp-lb-side{margin-top:44px;max-height:calc(90vh - 44px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px}
+  .bp-lb-inner.with-q{max-width:1640px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start;overflow:visible}
+  .bp-lb-inner.with-q .bp-lb-side{max-height:calc(92vh - 48px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px}
   .bp-lb-inner.with-q .bpq{margin-top:0}
-  .bp-lb-inner.with-q .bp-lb-nav.next{right:8px}
-  .bp-lb-inner.with-q .bp-lb-nav.prev{left:8px}
 }
 .bpq>summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px;color:var(--navy);list-style:none;display:flex;align-items:center;gap:9px}
 .bpq>summary::-webkit-details-marker{display:none}
@@ -350,18 +351,22 @@ tr:nth-child(even) td{background:rgba(0,0,0,.015)}
 .bpq-note{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-soft)}
 .bpq-score{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--navy)}
 .bp-card-q{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--gold)}
-.bp-lb-inner img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bp-lb-inner img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .bp-lb-cap{color:#e8eef3;font-size:14px;margin-top:12px;text-align:center;max-width:70ch;line-height:1.5}
 .bp-lb-cap strong{color:var(--gold-soft)}
-.bp-lb-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
-.bp-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:none;background:rgba(255,253,248,.94);color:var(--navy);font-size:34px;line-height:1;padding-bottom:4px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2}
+.bp-lb-stage{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%}
+.bp-lb-stage>img,.bp-lb-stage>.bp-lb-svg{grid-column:2;grid-row:1;justify-self:center;min-width:0}
+.bp-lb-nav{flex:none;width:50px;height:50px;border-radius:50%;border:none;background:rgba(255,253,248,.94);color:var(--navy);font-size:34px;line-height:1;padding-bottom:4px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2}
 .bp-lb-nav:hover{background:#fff}
 .bp-lb-nav:focus-visible,.bp-lb-close:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
-.bp-lb-nav.prev{left:-66px} .bp-lb-nav.next{right:-66px}
-@media(max-width:1360px){.bp-lb-nav.prev{left:8px} .bp-lb-nav.next{right:8px} .bp-lb-nav{width:44px;height:44px;font-size:30px;background:rgba(255,253,248,.85)}}
+.bp-lb-nav.prev{grid-column:1;grid-row:1} .bp-lb-nav.next{grid-column:3;grid-row:1}
+@media(max-width:1360px){.bp-lb-nav{width:44px;height:44px;font-size:30px}.bp-lb-stage{gap:10px}}
+@media(max-width:700px){.bp-lb-stage{grid-template-columns:1fr 1fr;row-gap:12px}
+  .bp-lb-stage>img,.bp-lb-stage>.bp-lb-svg{grid-column:1/-1}
+  .bp-lb-nav.prev{grid-row:2;grid-column:1;justify-self:end} .bp-lb-nav.next{grid-row:2;grid-column:2;justify-self:start}}
 .bp-lb-count{display:inline-block;margin-right:10px;padding:1px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#cfdbe6;font-size:12.5px;font-weight:600;letter-spacing:.5px}
-.bp-lb-close{position:absolute;top:-6px;right:-6px;width:38px;height:38px;border-radius:50%;border:none;background:var(--gold);color:#1a1206;font-size:17px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
-@media(max-width:880px){.bp-lb-close{top:4px;right:4px}}
+.bp-lb-close{position:absolute;top:0;right:0;width:38px;height:38px;border-radius:50%;border:none;background:var(--gold);color:#1a1206;font-size:17px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+
 
 /* ---- video lessons ---- */
 .vid-block{margin:0 0 40px;padding-bottom:30px;border-bottom:1px solid var(--line)}
@@ -1511,10 +1516,12 @@ RENDER.dashboard = (c)=>{
 <b>PRODUCTS</b>    (artefacts)  →  the documents produced
         ROLES cut across all four layers</div>
 
-    ${best!==null && state.examHistory.length?`<h2 class="sec">Mock exam history</h2>
+    ${state.examHistory.length?`<h2 class="sec">Mock exam history</h2>
     <table><tr><th>Attempt</th><th>Score</th><th>Result</th><th>Date</th></tr>
-    ${state.examHistory.slice(-6).reverse().map((h,i)=>`<tr><td>#${state.examHistory.length-i}</td><td>${h.pct}% (${h.correct}/60)</td><td>${h.pct>=60?'<span class="pill ok">Pass</span>':'<span class="pill">Below pass</span>'}</td><td>${h.date}</td></tr>`).join('')}
-    </table>`:''}
+    ${(()=>{const H=state.examHistory, N=H.length, row=(h,i)=>`<tr><td>#${N-i}</td><td>${h.pct}% (${h.correct}/${h.answered??60})${(h.answered??60)<60?' · partial':''}${h.extra?' · +15 min':''}</td><td>${h.pct>=60?'<span class="pill ok">Pass</span>':'<span class="pill">Below pass</span>'}</td><td>${h.date}</td></tr>`;
+      const rows=H.slice().reverse().map(row);
+      return rows.slice(0,6).join('')+'</table>'+(N>6?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--navy);font-weight:600">Show all ${N} mocks</summary><table>`+rows.slice(6).join('')+'</table></details>':'');})()}
+    `:''}
   `;
 };
 
@@ -2054,7 +2061,7 @@ RENDER.exam=(c)=>{
   c.innerHTML=`
     <div class="eyebrow">Practice</div>
     <h1 class="page">Mock Exam</h1>
-    <p class="lede">60 questions, 60 minutes, closed-book — the real Foundation format. Pass mark 60% (36/60). Drawn in the real exam proportions by learning outcome: <strong>Key concepts 2 · Principles 5 · People 8 · Practices 36 · Processes 9</strong>. Questions come from the exam-style set (scenario stems, full-length options), rotating so each mock shows questions you haven't seen recently. Flag questions to revisit; submit when ready or when time runs out.</p>
+    <p class="lede">60 questions, 60 minutes, closed-book — the real Foundation format. Pass mark 60% (36/60). Drawn in the real exam proportions by learning outcome: <strong>Key concepts 2 · Principles 5 · People 8 · Practices 36 · Processes 9</strong>. Questions come from the exam-style set (scenario stems, full-length options), rotating so each mock shows questions you haven't seen recently. Flag questions to revisit. You can <strong>pause</strong> the clock, and when the 60 minutes run out you can take <strong>15 extra minutes</strong> (PeopleCert's extra time for candidates not sitting in their first language). If you submit early, you're scored on the questions you answered.</p>
     ${best!==null?`<div class="callout ${best>=85?'key':''}"><div class="tag">Your best</div>${best}% ${best>=85?'— exam-ready. Take another to confirm consistency.':best>=60?'— passing, but aim for 85%+ before booking.':'— below pass. Keep drilling weak topics.'}</div>`:''}
     <div class="card" style="text-align:center;padding:34px">
       <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:6px">Ready to begin?</div>
@@ -2086,7 +2093,7 @@ function startExam(){
   q=shuffle(q);
   state.recentSeen=(state.recentSeen||[]).concat(usedGi).slice(-240);
   exam={active:true,q,idx:0,answers:new Array(q.length).fill(null),flags:new Array(q.length).fill(false),
-    start:Date.now(),end:Date.now()+60*60000};
+    start:Date.now(),end:Date.now()+60*60000,paused:false,pausedAt:null,extra:false,timeUp:false};
   save(); examSave();
   startExamTimer();
   go('exam');
@@ -2095,27 +2102,59 @@ function startExamTimer(){
   clearInterval(examTimer);
   examTimer=setInterval(()=>{
     const el=document.getElementById('examTimer'); if(!el){return;}
+    if(exam.paused||exam.timeUp) return;
     const left=Math.max(0,exam.end-Date.now());
     const m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
-    el.textContent=`${m}:${String(s).padStart(2,'0')}`;
-    el.classList.toggle('warn',left<5*60000);
-    if(left<=0){clearInterval(examTimer);submitExam();}
+    el.textContent=`${exam.extra?'+ ':''}${m}:${String(s).padStart(2,'0')}`;
+    el.classList.toggle('warn',left<5*60000&&!exam.extra);
+    el.classList.toggle('extra',!!exam.extra);
+    if(left<=0){
+      clearInterval(examTimer);
+      if(!exam.extra){ exam.timeUp=true; examSave(); renderExamQ(document.getElementById('content')); }
+      else submitExam();
+    }
   },500);
 }
+function examPause(){ if(!exam||exam.paused||exam.timeUp)return; exam.paused=true; exam.pausedAt=Date.now(); clearInterval(examTimer); examSave(); renderExamQ(document.getElementById('content')); }
+function examResume(){ if(!exam||!exam.paused)return; exam.end+=Date.now()-exam.pausedAt; exam.paused=false; exam.pausedAt=null; examSave(); renderExamQ(document.getElementById('content')); }
+function examExtend(){ if(!exam||exam.extra)return; exam.extra=true; exam.timeUp=false; exam.end=Date.now()+15*60000; examSave(); renderExamQ(document.getElementById('content')); }
+function fmtLeft(){ const left=Math.max(0,exam.end-(exam.paused?exam.pausedAt:Date.now())); return `${exam.extra?'+ ':''}${Math.floor(left/60000)}:${String(Math.floor((left%60000)/1000)).padStart(2,'0')}`; }
 function renderExamQ(c){
   const i=exam.idx, item=exam.q[i], q=item.qq;
   const answered=exam.answers.filter(a=>a!==null).length;
+  if(!exam.paused&&!exam.timeUp&&!exam.extra&&exam.end<=Date.now()){ exam.timeUp=true; examSave(); }
+  if(!exam.paused&&!exam.timeUp&&exam.extra&&exam.end<=Date.now()){ submitExam(); return; }
+  if(exam.paused){
+    c.innerHTML=`<div class="eyebrow">Mock Exam</div>
+    <div class="card exam-paused">
+      <div style="font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--navy)">Paused</div>
+      <p style="color:var(--ink-soft);margin:8px auto 4px;max-width:44ch">The clock is stopped at <strong>${fmtLeft()}</strong>. Questions are hidden until you resume. ${answered}/60 answered.</p>
+      <p style="color:var(--ink-soft);font-size:13px;margin:0 auto 20px;max-width:44ch">You can close the page: the mock stays paused on this device.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold" style="padding:12px 28px" onclick="App.examResume()">Resume</button>
+        <button class="btn btn-ghost" onclick="App.confirmSubmit()">Submit now</button></div>
+    </div>`;
+    return;
+  }
+  const timeUpPanel = exam.timeUp ? `<div class="exam-timeup">
+      <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--navy)">Time’s up · 60 minutes</div>
+      <p style="margin:6px auto 14px;max-width:52ch;color:var(--ink)">${answered}/60 answered. Submit now, or take <strong>15 extra minutes</strong> (the extra time PeopleCert allows candidates sitting the exam in a language that isn’t their first).</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="App.examExtend()">Continue for 15 more minutes</button>
+        <button class="btn btn-primary" onclick="App.submitExam()">Submit now</button></div></div>` : '';
   c.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
       <div><div class="eyebrow" style="margin-bottom:2px">Mock Exam</div><div style="font-size:13px;color:var(--ink-soft)">${answered}/60 answered</div></div>
-      <div style="display:flex;gap:10px;align-items:center"><span class="timer" id="examTimer">60:00</span>
+      <div style="display:flex;gap:10px;align-items:center"><span class="timer${exam.extra?' extra':''}" id="examTimer" title="${exam.extra?'Extra time':''}">${exam.timeUp?'0:00':fmtLeft()}</span>
+        ${exam.timeUp?'':`<button class="btn btn-ghost" style="padding:8px 14px" onclick="App.examPause()">❚❚ Pause</button>`}
         <button class="btn btn-ghost" style="padding:8px 14px" onclick="confirmSubmit()">Submit</button></div>
     </div>
+    ${timeUpPanel}
     <div class="q-card">
       <div class="q-meta"><span class="q-sec-tag">Q${i+1}${q.type?` · <span class="q-fmt">${q.type}</span>`:''}</span>
-        <button class="btn btn-ghost" style="padding:5px 13px;font-size:13px;${exam.flags[i]?'background:var(--gold-soft);border-color:var(--gold)':''}" onclick="toggleFlag()">${exam.flags[i]?'★ Flagged':'☆ Flag'}</button></div>
+        <button class="btn btn-ghost" style="padding:5px 13px;font-size:13px;${exam.flags[i]?'background:var(--gold-soft);border-color:var(--gold)':''}" onclick="toggleFlag()" ${exam.timeUp?'disabled':''}>${exam.flags[i]?'★ Flagged':'☆ Flag'}</button></div>
       <div class="q-text">${q.q}</div>
-      <div>${q.o.map((o,j)=>`<button class="opt ${exam.answers[i]===j?'':''}" style="${exam.answers[i]===j?'border-color:var(--navy);background:var(--card)':''}" onclick="pickExam(${j})"><span class="ltr" style="${exam.answers[i]===j?'background:var(--navy);border-color:var(--navy);color:#fff':''}">${LETTERS[j]}</span><span>${o}</span></button>`).join('')}</div>
+      <div>${q.o.map((o,j)=>`<button class="opt ${exam.answers[i]===j?'':''}" style="${exam.answers[i]===j?'border-color:var(--navy);background:var(--card)':''}" onclick="pickExam(${j})" ${exam.timeUp?'disabled':''}><span class="ltr" style="${exam.answers[i]===j?'background:var(--navy);border-color:var(--navy);color:#fff':''}">${LETTERS[j]}</span><span>${o}</span></button>`).join('')}</div>
       <div class="exam-nav">
         <button class="btn btn-ghost" onclick="examGo(${i-1})" ${i===0?'disabled':''}>← Prev</button>
         <button class="btn btn-primary" onclick="examGo(${i+1})" ${i===exam.q.length-1?'disabled':''}>Next →</button>
@@ -2125,7 +2164,7 @@ function renderExamQ(c){
       <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px">Question map</div>
       <div class="qgrid">${exam.q.map((_,j)=>`<button class="qdot ${exam.answers[j]!==null?'answered':''} ${exam.flags[j]?'flagged':''} ${j===i?'current':''}" onclick="examGo(${j})">${j+1}</button>`).join('')}</div>
     </div>`;
-  startExamTimer();
+  if(!exam.timeUp) startExamTimer();
 }
 /* keep an unfinished mock across page refreshes (same browser, same device) */
 const EXAM_LS='p2-exam-live';
@@ -2133,7 +2172,8 @@ function examSave(){
   try{
     if(!exam||!exam.active){ localStorage.removeItem(EXAM_LS); return; }
     localStorage.setItem(EXAM_LS, JSON.stringify({gi:exam.q.map(x=>x.gi), lo:exam.q.map(x=>x.lo), idx:exam.idx,
-      answers:exam.answers, flags:exam.flags, start:exam.start, end:exam.end, n:QUESTIONS.length}));
+      answers:exam.answers, flags:exam.flags, start:exam.start, end:exam.end, n:QUESTIONS.length,
+      paused:!!exam.paused, pausedAt:exam.pausedAt||null, extra:!!exam.extra, timeUp:!!exam.timeUp}));
   }catch(e){}
 }
 function examRestore(){
@@ -2141,15 +2181,16 @@ function examRestore(){
     const s=JSON.parse(localStorage.getItem(EXAM_LS)||'null');
     if(!s||!Array.isArray(s.gi)||s.n!==QUESTIONS.length||s.gi.some(g=>!QUESTIONS[g])){ localStorage.removeItem(EXAM_LS); return; }
     exam={active:true, q:s.gi.map((g,i)=>({qq:QUESTIONS[g], gi:g, lo:s.lo[i]})), idx:s.idx||0,
-      answers:s.answers, flags:s.flags, start:s.start, end:s.end};
+      answers:s.answers, flags:s.flags, start:s.start, end:s.end,
+      paused:!!s.paused, pausedAt:s.pausedAt||null, extra:!!s.extra, timeUp:!!s.timeUp};
   }catch(e){ try{localStorage.removeItem(EXAM_LS);}catch(_){} }
 }
-function pickExam(j){exam.answers[exam.idx]=j;save();examSave();renderExamQ(document.getElementById('content'));}
+function pickExam(j){if(exam.timeUp||exam.paused)return;exam.answers[exam.idx]=j;save();examSave();renderExamQ(document.getElementById('content'));}
 function toggleFlag(){exam.flags[exam.idx]=!exam.flags[exam.idx];examSave();renderExamQ(document.getElementById('content'));}
 function examGo(j){if(j<0||j>=exam.q.length)return;exam.idx=j;examSave();renderExamQ(document.getElementById('content'));}
 function confirmSubmit(){
   const un=exam.answers.filter(a=>a===null).length;
-  if(un>0){if(!confirm(`${un} question${un!==1?'s':''} still unanswered. Submit anyway?`))return;}
+  if(un>0){if(!confirm(`${un} question${un!==1?'s':''} still unanswered. Submit anyway? You'll be scored on the ${60-un} you answered.`))return;}
   submitExam();
 }
 const LO_LABEL={concepts:'Key concepts', principles:'Principles', people:'People', practices:'Practices', processes:'Processes'};
@@ -2159,26 +2200,28 @@ function submitExam(){
   Object.keys(LO_LABEL).forEach(lo=>bySec[lo]={right:0,total:0});
   const detail=exam.q.map((item,i)=>{
     const q=item.qq; const lo=item.lo||q.lo||'unclassified';
-    bySec[lo].total++;
     const chosen=exam.answers[i];
     const ok=chosen===q.a;
+    if(chosen!==null){bySec[lo].total++;}
     if(ok){correct++;bySec[lo].right++;}
     return {q, chosen, ok, flagged:exam.flags[i], lo};
   });
-  const pct=Math.round(correct/exam.q.length*100);
+  const answered=exam.answers.filter(a=>a!==null).length, total=exam.q.length;
+  const pct=answered?Math.round(correct/answered*100):0;
   const flaggedTotal=exam.flags.filter(Boolean).length;
   const flaggedRight=detail.filter(d=>d.flagged&&d.ok).length;
-  const rec={pct,correct,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-  state.examHistory.push(rec);
-  if(state.examBest===null||pct>state.examBest)state.examBest=pct;
+  const rec={pct,correct,answered,extra:!!exam.extra,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+  if(answered){ state.examHistory.push(rec);
+    if(answered===total && (state.examBest===null||pct>state.examBest)) state.examBest=pct; }
   exam.active=false; examSave();
-  exam.result={pct,correct,bySec,detail,flaggedTotal,flaggedRight};
+  exam.result={pct,correct,answered,total,extra:!!exam.extra,bySec,detail,flaggedTotal,flaggedRight};
   save();
   renderExamResult(document.getElementById('content'));
 }
 function renderExamResult(c){
   const {pct,correct,bySec}=exam.result;
-  const pass=correct>=36, ready=correct>=51;
+  const answered=exam.result.answered??60, total=exam.result.total||60, partial=answered<total;
+  const pass=pct>=60, ready=pct>=85;
   const circ=2*Math.PI*72;
   const off=circ*(1-pct/100);
   const col=ready?'var(--green)':pass?'var(--gold)':'var(--red)';
@@ -2188,9 +2231,11 @@ function renderExamResult(c){
     <div class="result-ring">
       <svg width="170" height="170"><circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>
         <circle cx="85" cy="85" r="72" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>
-      <div class="pct"><div class="n" style="color:${col}">${pct}%</div><div class="l">${correct}/60</div></div>
+      <div class="pct"><div class="n" style="color:${col}">${pct}%</div><div class="l">${correct}/${answered}</div></div>
     </div>
-    <div class="verdict ${pass?'pass':'fail'}">${ready?'85%+ — book the official exam with confidence':pass?'Above the 60% pass mark — push toward 85% before booking':'Below 60% — another week of study'}</div>
+    ${partial?`<div class="callout"><div class="tag">Partial mock</div>Scored on the <strong>${answered}</strong> question${answered!==1?'s':''} you answered (${total-answered} left blank). On the real exam a blank counts as wrong: that would be <strong>${correct}/${total}</strong>. Partial mocks don't count toward your best score.</div>`:''}
+    ${exam.result.extra?`<div class="callout"><div class="tag">Extra time used</div>You used the 15 extra minutes (75 in total).</div>`:''}
+    <div class="verdict ${pass?'pass':'fail'}">${partial?`On the questions you answered: `:''}${ready?'85%+ — book the official exam with confidence':pass?'Above the 60% pass mark — push toward 85% before booking':'Below 60% — another week of study'}</div>
     <h2 class="sec">By learning outcome</h2>
     <p style="font-size:13.5px;color:var(--ink-soft);margin-top:-6px">Matches the five areas on your PeopleCert result statement.</p>
     <div class="breakdown">
@@ -2216,18 +2261,20 @@ function renderReview(){
   const c=document.getElementById('content');
   if(!exam||!exam.result||!exam.result.detail){go('exam');return;}
   const d=exam.result.detail;
-  const wrong=d.filter(x=>!x.ok).length, flagged=d.filter(x=>x.flagged).length;
+  const wrong=d.filter(x=>!x.ok&&x.chosen!==null).length, flagged=d.filter(x=>x.flagged).length, blank=d.filter(x=>x.chosen===null).length;
   let list=d.map((x,i)=>({...x,n:i+1}));
-  if(reviewFilter==='wrong')list=list.filter(x=>!x.ok);
+  if(reviewFilter==='wrong')list=list.filter(x=>!x.ok&&x.chosen!==null);
+  else if(reviewFilter==='blank')list=list.filter(x=>x.chosen===null);
   else if(reviewFilter==='flagged')list=list.filter(x=>x.flagged);
   const fbtn=(f,label)=>`<button class="btn ${reviewFilter===f?'btn-primary':'btn-ghost'}" style="padding:8px 16px" onclick="App.setReviewFilter('${f}')">${label}</button>`;
   c.innerHTML=`
     <div class="eyebrow">Mock Exam · Review</div>
     <h1 class="page">Answer Review</h1>
-    <p class="lede">${exam.result.correct}/60 correct. Go through what you missed — the explanation tells you why the right answer is right.</p>
+    <p class="lede">${exam.result.correct}/${exam.result.answered??60} correct${(exam.result.answered??60)<60?` (${60-(exam.result.answered??60)} unanswered)`:''}. Go through what you missed — the explanation tells you why the right answer is right.</p>
     <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px">
       ${fbtn('wrong',`Wrong (${wrong})`)}
       ${fbtn('flagged',`Flagged (${flagged})`)}
+      ${blank?fbtn('blank',`Unanswered (${blank})`):''}
       ${fbtn('all','All 60')}
     </div>
     ${list.length?list.map(x=>{
@@ -3506,7 +3553,7 @@ if(typeof QUESTIONS!=='undefined' && Array.isArray(QUESTIONS)){ QUESTIONS.push(.
 
 
 /* ---------- expose handlers (namespace + globals so all onclick styles resolve) ---------- */
-const App = { go, openNav, closeNav, toggleSidebar, bpZoom, startFc, flipFc, rateFc, startDrill, answerDrill,
+const App = {examPause,examResume,examExtend, go, openNav, closeNav, toggleSidebar, bpZoom, startFc, flipFc, rateFc, startDrill, answerDrill,
   startExam, pickExam, toggleFlag, examGo, confirmSubmit, submitExam,
   renderExamResult, reviewExam, setReviewFilter, toggleCheck, resetProgress,
   bpStep, bpClose, vvStep, vvGo, vvZoom, bpqAnswer, renderReview, goRef, goRefView, goVid, backToReview };

@@ -3006,6 +3006,7 @@ const BLUEPRINTS = [
   {f:'19-quality-trail', t:"Quality: from expectations to acceptance", d:"Quality planning and quality control, from the project product description to accepted products."},
   {f:'13-closing', t:"Process 7 · Closing a project (CP)", d:"Confirm acceptance, evaluate the project, request closure. Benefits reviews are planned, not measured."},
   {f:'14-synthesis', t:"The whole Meridian project", d:"Every process and decision, numbered 1 to 17 across the three levels."},
+{f:'21-six-terms', t:"Six terms the exam mixes up", d:"Output, outcome, benefit and dis-benefit as a chain; risk and issue split by whether it has happened yet."},
   {f:'15-process-matrix', t:"The seven processes at a glance", d:"Trigger, purpose, key outputs and who does it, for all seven processes."}
 ];
 
@@ -3098,6 +3099,12 @@ function bpClose(){
 
 /* ---------------- EXAM QUESTIONS PER BLUEPRINT IMAGE ---------------- */
 const BP_QUIZ = {
+ "21-six-terms": [
+  "A key supplier has just gone into administration",
+  "A project installs a new room-booking system.",
+  "Moving to the new office will add about 20 minutes",
+  "An 'output' in the benefits chain is:"
+ ],
  "00-framework-overview": [
   "How many integrated elements does PRINCE2 7 have, and what i",
   "Which is one of the five characteristics that distinguish a ",
@@ -3907,6 +3914,12 @@ const QUESTIONS_OFFICIAL = [
 {s:"practices",q:"The project board sets a limit on the aggregated value of the project's threats. Which tolerance is this?",o:["Scope tolerance", "Benefits tolerance", "Risk tolerance", "Cost tolerance"],a:2,e:"Each of the seven performance targets can have tolerances. Risk tolerance is a limit on the aggregated value of threats; cost tolerance applies to the planned budget; scope tolerance to permitted variation of scope; benefits tolerance to the target benefits.",ref:"Tolerances and the cascade",of:1}
 ];
 if(typeof QUESTIONS!=='undefined' && Array.isArray(QUESTIONS)){ QUESTIONS.push(...QUESTIONS_OFFICIAL); }
+/* Dec 2026: questions for diagram 21 (six terms). Appended last so saved indices stay valid. */
+QUESTIONS.push(
+{s:"practices",q:"A key supplier has just gone into administration and will not deliver next week's components. How should the project manager treat this?",o:["As a risk, because it could still affect the stage's objectives", "As an issue, because it has already happened and needs action", "As a dis-benefit, because it is a negative result of the project", "As a lesson, recorded so that future projects can avoid it"],a:1,e:"It has already happened, so it is an issue (here a problem/concern) that needs management action. A risk is uncertain: it might happen. A dis-benefit is an expected, measurable decline that comes from an outcome, not an event during the project.",ref:"Risk vs issue",of:1},
+{s:"practices",q:"A project installs a new room-booking system. Which of these is an OUTCOME rather than an output?",o:["The installed booking system and its user guide", "A 20% fall in reception staffing costs each year", "Staff now book rooms themselves without calling reception", "The list of trained staff signed off by the trainer"],a:2,e:"An outcome is the change that happens when people use the outputs: staff now book their own rooms. The system, the guide and the training record are outputs the project hands over. The cost saving is a benefit: the measurable improvement.",ref:"The value chain",of:1},
+{s:"practices",q:"Moving to the new office will add about 20 minutes to some staff members' commute. How should the business case treat this?",o:["As a risk, recorded in the risk register with a risk owner", "As an issue, raised as a problem for the board to decide", "As a constraint, recorded in the project brief", "As a dis-benefit, valued alongside the expected benefits"],a:3,e:"It is an expected, measurable decline that some stakeholders see as negative, so it is a dis-benefit and belongs in the business case. It is not a risk, because it is not uncertain, and not an issue, because nothing unplanned has happened.",ref:"The value chain",of:1}
+);
 
 buildNav();
 examRestore();

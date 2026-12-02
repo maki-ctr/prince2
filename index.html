@@ -2210,7 +2210,12 @@ function submitExam(){
   const pct=answered?Math.round(correct/answered*100):0;
   const flaggedTotal=exam.flags.filter(Boolean).length;
   const flaggedRight=detail.filter(d=>d.flagged&&d.ok).length;
-  const rec={pct,correct,answered,extra:!!exam.extra,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+  // wrong mock answers go into "My mistakes" for spaced review, and are kept with the attempt
+  const wrongGi=exam.q.map((x,i)=>(exam.answers[i]!==null&&!detail[i].ok)?x.gi:null).filter(g=>g!==null);
+  if(!state.missQ) state.missQ={};
+  { const t=new Date(); t.setHours(0,0,0,0); const due=t.getTime()+86400000;
+    wrongGi.forEach(g=>{ state.missQ['q'+g]={step:0, due, last:Date.now()}; }); }
+  const rec={pct,correct,answered,wrong:wrongGi,extra:!!exam.extra,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
   if(answered){ state.examHistory.push(rec);
     if(answered===total && (state.examBest===null||pct>state.examBest)) state.examBest=pct; }
   exam.active=false; examSave();
@@ -2234,6 +2239,7 @@ function renderExamResult(c){
       <div class="pct"><div class="n" style="color:${col}">${pct}%</div><div class="l">${correct}/${answered}</div></div>
     </div>
     ${partial?`<div class="callout"><div class="tag">Partial mock</div>Scored on the <strong>${answered}</strong> question${answered!==1?'s':''} you answered (${total-answered} left blank). On the real exam a blank counts as wrong: that would be <strong>${correct}/${total}</strong>. Partial mocks don't count toward your best score.</div>`:''}
+    ${(answered-correct)>0?`<div class="callout"><div class="tag">Added to My mistakes</div>Your <strong>${answered-correct}</strong> wrong answer${answered-correct!==1?'s are':' is'} now in <strong>Drill › My mistakes</strong>, spaced for review from tomorrow.</div>`:''}
     ${exam.result.extra?`<div class="callout"><div class="tag">Extra time used</div>You used the 15 extra minutes (75 in total).</div>`:''}
     <div class="verdict ${pass?'pass':'fail'}">${partial?`On the questions you answered: `:''}${ready?'85%+ — book the official exam with confidence':pass?'Above the 60% pass mark — push toward 85% before booking':'Below 60% — another week of study'}</div>
     <h2 class="sec">By learning outcome</h2>

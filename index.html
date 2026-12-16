@@ -1411,7 +1411,7 @@ const VIEWS = [
   {id:'edition', label:"What's New in v7", ico:'✺', group:'main'},
   {id:'practitioner', label:'Practitioner Intro', ico:'✦', group:'main'},
   {id:'schedule', label:'3-Week Schedule', ico:'▦', group:'main'},
-  {id:'resit', label:'Resit Recovery', ico:'◎', group:'practice'},
+  {id:'focus', label:'People & Processes', ico:'◎', group:'practice'},
   {id:'flashcards', label:'Flashcards', ico:'⊞', group:'practice'},
   {id:'drill', label:'Drill by Topic', ico:'✎', group:'practice'},
   {id:'exam', label:'Mock Exam', ico:'⏱', group:'practice'},
@@ -2251,7 +2251,7 @@ function renderExamResult(c){
           <span class="track"><span class="fill" style="width:${p}%;background:${col}"></span></span>
           <span class="sc">${b.right}/${b.total}</span></div>`;}).join('')}
     </div>
-    <div class="callout"><div class="tag">Next step</div>${ready?'You are consistently clearing the bar. Take one PeopleCert official sample paper as a final calibration, then book.':'Your weakest sections above are where to spend next. Re-read them, drill them untimed, then re-sit a full mock.'}</div>
+    <div class="callout"><div class="tag">Next step</div>${ready?'You are consistently clearing the bar. Take one PeopleCert official sample paper as a final calibration, then book.':'Your weakest sections above are where to spend next. Re-read them, drill them untimed, then take another full mock.'}</div>
     ${exam.result.flaggedTotal?`<div class="callout key"><div class="tag">Flagged questions</div>You flagged ${exam.result.flaggedTotal} question${exam.result.flaggedTotal!==1?'s':''} — ${exam.result.flaggedRight} correct, ${exam.result.flaggedTotal-exam.result.flaggedRight} wrong. Worth a second look in the review below.</div>`:''}
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
       <button class="btn btn-primary" onclick="App.reviewExam()">Review answers →</button>
@@ -2374,14 +2374,14 @@ const REF_TARGETS=[
  {v:'edition',h:'"Themes" are now "Practices"',re:/\bthemes?\b|6th edition|7th edition/gi,vid:1},
  {v:'edition',h:'Digital and data',re:/digital|\bdata\b/gi,vid:1},
 
- {v:'resit',h:'The ecosystem map',re:/ecosystem|stakeholders?|affects?/gi,vid:'3a'},
- {v:'resit',h:'Change: current state',re:/current state|target state|transition|business as usual|\bBAU\b/gi,vid:'3a'},
- {v:'resit',h:'The three people-focused activities',re:/leading successful|people-focused|communication|leading (and managing )?(successful )?teams/gi,vid:'3a'},
- {v:'resit',h:'Core people concepts',re:/culture|cultural|competenc|team development|collaborat|integrated elements|five elements/gi,vid:'3a'},
- {v:'resit',h:'People management products',re:/change management approach|communication management approach|people management/gi,vid:'3a'},
+ {v:'focus',h:'The ecosystem map',re:/ecosystem|stakeholders?|affects?/gi,vid:'3a'},
+ {v:'focus',h:'Change: current state',re:/current state|target state|transition|business as usual|\bBAU\b/gi,vid:'3a'},
+ {v:'focus',h:'The three people-focused activities',re:/leading successful|people-focused|communication|leading (and managing )?(successful )?teams/gi,vid:'3a'},
+ {v:'focus',h:'Core people concepts',re:/culture|cultural|competenc|team development|collaborat|integrated elements|five elements/gi,vid:'3a'},
+ {v:'focus',h:'People management products',re:/change management approach|communication management approach|people management/gi,vid:'3a'},
 ];
-const REF_SEC={principles:'principles',practices_deep:'practices',processes:'processes',products:'products',roles:'roles',tailoring:'tailoring',edition:'tailoring',resit:'people'};
-const REF_FALLBACK={principles:'principles',practices:'practices',processes:'processes',products:'products',roles:'roles',tailoring:'tailoring',people:'resit'};
+const REF_SEC={principles:'principles',practices_deep:'practices',processes:'processes',products:'products',roles:'roles',tailoring:'tailoring',edition:'tailoring',focus:'people'};
+const REF_FALLBACK={principles:'principles',practices:'practices',processes:'processes',products:'products',roles:'roles',tailoring:'tailoring',people:'focus'};
 const REF_FALLBACK_H={people:'People in Successful Projects'};
 const REF_SEC_VID={principles:2,practices:3,processes:4,products:7,roles:6,tailoring:5,people:'3a'};
 
@@ -2971,7 +2971,7 @@ const VIDEO_PENDING_QA = [
     ]
   },
   {
-    n:'8', id:'q9dAsnpYjDE', title:'Exam Strategy for the Resit',
+    n:'8', id:'q9dAsnpYjDE', title:'Exam Strategy',
     note:"Two corrections from the Official Book. (1) The video lists “baselines, records and reports” as a 6th-edition signal. It is not: PRINCE2 7 still sorts its 15 management products into those three types. (2) “Fallback” is not a risk response type, but a fallback plan is another name for a contingent plan, so the word alone does not make an option wrong. “Reject” as a risk response is still wrong.",
     blurb:'The exam format and mark split, how scenario questions work, the distinctions that decide most marks, and the 6th-edition words that signal a wrong option.',
     qa:[
@@ -3427,11 +3427,11 @@ const DIAGRAM_DECK = [
          ['Which two processes run together through a delivery stage?','Controlling a Stage (PM) and Managing Product Delivery (teams), with Managing a Stage Boundary between stages.']]},
   ]},
   {group:'People & roles', items:[
-    {fn:'diagPeople', title:'People ecosystem (QRG Fig 3.2)', jump:'resit', interactive:true,
+    {fn:'diagPeople', title:'People ecosystem (QRG Fig 3.2)', jump:'focus', interactive:true,
      expl:'The official ecosystem picture. The <strong>organisational ecosystem</strong> (outer) is wider than the <strong>project ecosystem</strong> (inner); the three interests — business, user, supplier — sit inside, and stakeholders reach in from outside. This is why engagement extends beyond the project team. Tap each interest or stakeholder.',
      qa:[['What is the definition of a stakeholder?','Any individual, group or organisation that can affect, be affected by, or perceives itself to be affected by the project.'],
          ['Who is accountable for successful handover and adoption of products into the business?','The Senior User (user interest).']]},
-    {fn:'diagChangeTransition', title:'Change transition', jump:'resit', interactive:false,
+    {fn:'diagChangeTransition', title:'Change transition', jump:'focus', interactive:false,
      expl:'The core People point made visual: delivering the product is <em>not</em> the same as the organisation adopting it. Change management moves people from the <strong>current state</strong> (business as usual) through a <strong>transition</strong> to the <strong>target state</strong> (adopted and embedded), driven by the three people themes.',
      qa:[['What are the three people themes that drive the transition?','Leading successful change, leading successful teams, and communication (two-way).'],
          ['What document defines how people adopt the change?','The change management approach (distinct from change control, which handles baseline changes).']]},
@@ -3574,27 +3574,27 @@ if(typeof document!=='undefined' && document.addEventListener){
 if(typeof QUESTIONS_EXT!=='undefined' && Array.isArray(QUESTIONS_EXT)){ QUESTIONS.push(...QUESTIONS_EXT); }
 if(typeof QUESTIONS_DEEP!=='undefined' && Array.isArray(QUESTIONS_DEEP)){ QUESTIONS.push(...QUESTIONS_DEEP); }
 
-/* ---------------- RESIT RECOVERY (post-fail, weak-topic focus) ---------------- */
-RENDER.resit = (c)=>{
-  markRead('resit');
+/* ---------------- PEOPLE & PROCESSES FOCUS ---------------- */
+RENDER.focus = (c)=>{
+  markRead('focus');
   c.innerHTML = `
-    <div class="eyebrow">Resit Recovery</div>
-    <h1 class="page">Close the Gap<span class="small">34/60 · 57% · two marks short of 60%</span></h1>
-    <p class="lede">This is built from your actual result breakdown. You passed the hard part — Practices held at 64%. The marks leaked in two places, and both are fixable fast. Work top to bottom; the order below is by where you lost the most.</p>
+    <div class="eyebrow">Focus page</div>
+    <h1 class="page">People &amp; Processes<span class="small">17 of the 60 marks, and easy to under-revise</span></h1>
+    <p class="lede">Practices carry most of the marks, so People and Processes tend to get less revision. Both are short and fixed, which makes them quick marks once drilled. Work top to bottom.</p>
 
     <div class="card" style="border-left:4px solid var(--gold)">
-      <h3 class="sub" style="margin-top:0">Your breakdown, ranked by what to fix first</h3>
-      <table><tr><th>Topic</th><th>You scored</th><th>Exam weight</th><th>Priority</th></tr>
-        <tr><td><strong>People in successful projects</strong></td><td>3/8 · 37.5%</td><td>~14%</td><td><span class="pill" style="background:var(--red-soft);color:var(--red)">#1 — biggest lever</span></td></tr>
-        <tr><td><strong>Processes</strong></td><td>4/9 · 44.4%</td><td>~15%</td><td><span class="pill" style="background:var(--red-soft);color:var(--red)">#2</span></td></tr>
-        <tr><td>Key concepts</td><td>1/2 · 50%</td><td>small</td><td><span class="pill">#3</span></td></tr>
-        <tr><td>Principles</td><td>3/5 · 60%</td><td>~7%</td><td><span class="pill">#4</span></td></tr>
-        <tr><td>Practices</td><td>23/36 · 64%</td><td>~60%</td><td><span class="pill ok">solid — maintain</span></td></tr>
+      <h3 class="sub" style="margin-top:0">The mark split on every paper</h3>
+      <table><tr><th>Topic</th><th>Questions</th><th>Share</th></tr>
+        <tr><td>Practices</td><td>36</td><td>60%</td></tr>
+        <tr><td><strong>Processes</strong></td><td>9</td><td>15%</td></tr>
+        <tr><td><strong>People in successful projects</strong></td><td>8</td><td>13%</td></tr>
+        <tr><td>Principles</td><td>5</td><td>8%</td></tr>
+        <tr><td>Key concepts</td><td>2</td><td>3%</td></tr>
       </table>
-      <p style="margin-bottom:0;font-size:14px;color:var(--ink-soft)">People and Processes together are ~29% of the exam and where you were weakest. Lift those two to ~65% and you clear 60% comfortably — without touching Practices.</p>
+      <p style="margin-bottom:0;font-size:14px;color:var(--ink-soft)">People and Processes together are 17 marks (28%). Getting both to 80% or more adds marks without touching Practices.</p>
     </div>
 
-    <div class="callout key"><div class="tag">First, a correction that matters</div>The PRINCE2 <strong>7</strong> Foundation pass mark is <strong>60% (36/60)</strong>, not 55%. It rose from 55% in the 6th edition. Your 57% was genuinely just short — this is a near miss, not a collapse. Everything in the rest of the course now reflects 60%.</div>
+    <div class="callout key"><div class="tag">First, a correction that matters</div>The PRINCE2 <strong>7</strong> Foundation pass mark is <strong>60% (36/60)</strong>, not 55%. It rose from 55% in the 6th edition. Everything in this course uses 60%.</div>
 
     <h2 class="sec">① People in Successful Projects — the weak spot</h2>
     <p>This is the <strong>newest</strong> part of PRINCE2 7 and the one most likely to catch people trained on older material. In the 6th edition there were <strong>four</strong> integrated elements; the 7th adds <strong>people</strong> as the fifth.</p>
@@ -3630,7 +3630,7 @@ RENDER.resit = (c)=>{
     </table>
     <div class="callout"><div class="tag">Distinctions the exam probes here</div><strong>Collaboration vs co-creation</strong> (working together vs users designing with you) · <strong>organizational vs project ecosystem</strong> (the wider environment vs the delivery team) · <strong>leadership vs management</strong> (influence vs control). Questions often give a scenario and ask which concept it illustrates — know both sides of each pair.</div>
 
-    <div class="callout trap"><div class="tag">The trap that likely cost you marks</div><strong>Change management ≠ change control.</strong><br>
+    <div class="callout trap"><div class="tag">The trap that costs marks</div><strong>Change management ≠ change control.</strong><br>
       <strong>Change management</strong> (people element) = helping people <em>adopt</em> the project's outputs — moving them from the current state to the target state. Its product is the <strong>Change Management Approach</strong>.<br>
       <strong>Change control</strong> (Issues practice) = handling issues and requests for change to <em>baselines</em> after something has happened. Its product is the <strong>Issue Management Approach</strong> (change control is the concept within it).<br>
       Same word "change", two completely different things. Exam questions deliberately blur them.</div>
@@ -3644,7 +3644,7 @@ RENDER.resit = (c)=>{
     <div class="callout key"><div class="tag">People threads through everything</div>People isn't a silo. It connects to <strong>principles</strong> (defined roles & responsibilities, learn from experience), to the <strong>Organization practice</strong> (forming the team with business/user/supplier representation), and to every process. If a question asks "how does people relate to X", the answer is usually "it's integrated throughout", not "it's separate".</div>
 
     <h2 class="sec">② Processes — the memorisation gap</h2>
-    <p>Only 7 processes, and you scored 44% — this is recall, not understanding. The fix is drilling the fixed facts until they're automatic: each process's <strong>trigger</strong>, <strong>main output</strong>, and <strong>who owns it</strong>. Re-draw the lifecycle from memory daily until it's effortless.</p>
+    <p>Only 7 processes, and the questions test recall more than understanding. The fix is drilling the fixed facts until they're automatic: each process's <strong>trigger</strong>, <strong>main output</strong>, and <strong>who owns it</strong>. Re-draw the lifecycle from memory daily until it's effortless.</p>
 
     <div class="card">
       <h3 class="sub" style="margin-top:0">The 7 processes — the one-line recall table</h3>
@@ -3668,17 +3668,17 @@ RENDER.resit = (c)=>{
     <div class="callout trap"><div class="tag">Process traps</div><strong>SB has two triggers</strong> — normal stage end OR an exception (not just stage end). <strong>CP handles premature closure</strong> too, not only planned. <strong>IP runs once</strong> (initiation stage only); CS, MP, SB repeat per delivery stage. <strong>Closure and start-up are processes, not stages</strong> — minimum stages is still two (initiation + at least one delivery).</div>
 
     <h2 class="sec">③ Key concepts & ④ Principles — quick top-ups</h2>
-    <p>Small point loss here; a short refresh closes it.</p>
+    <p>Fewer marks here; a short refresh covers them.</p>
     <div class="card">
       <p style="margin-bottom:8px"><strong>What a project is (v7):</strong> a temporary organisation created to deliver one or more products according to an agreed Business Case. Projects introduce <em>change</em>, are <em>temporary</em>, <em>cross-functional</em>, carry <em>uncertainty</em>, and are <em>unique</em>.</p>
       <p style="margin-bottom:8px"><strong>Five integrated elements:</strong> principles, people, practices, processes, project context. (Repeated from People above because it sits in "key concepts" too.)</p>
       <p style="margin-bottom:0"><strong>The 7 principles — recite in order:</strong> continued business justification · learn from experience · defined roles, responsibilities & relationships · manage by stages · manage by exception · focus on products · tailor to suit the project. All seven always apply; none can be tailored away. A project applying six of seven is <em>not</em> a PRINCE2 project.</p>
     </div>
 
-    <div class="callout key"><div class="tag">Your resit plan</div>1. Read this page top to bottom, twice. 2. Drill <strong>People</strong> and <strong>Processes</strong> below until you're at 85%+ on each. 3. Take a full mock — you need 36/60. 4. When People and Processes both clear 80% in drills and you clear 70%+ on a full mock, rebook. You were two marks away; this closes that gap.</div>
+    <div class="callout key"><div class="tag">Study plan</div>1. Read this page top to bottom, twice. 2. Drill <strong>People</strong> and <strong>Processes</strong> below until you're at 85%+ on each. 3. Take a full mock — you need 36/60. 4. When People and Processes both clear 80% in drills and you clear 70%+ on a full mock, book the exam.</div>
 
     <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-gold" onclick="App.startDrill('resit')">Drill People + Processes →</button>
+      <button class="btn btn-gold" onclick="App.startDrill('focus')">Drill People + Processes →</button>
       <button class="btn btn-primary" onclick="go('exam')">Full mock exam</button>
       <button class="btn btn-ghost" onclick="go('processes')">Re-read Processes</button>
     </div>`;
@@ -3778,12 +3778,12 @@ if(typeof QUESTIONS!=='undefined' && Array.isArray(QUESTIONS)){ QUESTIONS.push(.
 if(typeof SEC_LABEL!=='undefined'){ SEC_LABEL.people = 'People'; }
 if(typeof SECTIONS!=='undefined' && SECTIONS.indexOf('people')===-1){ SECTIONS.push('people'); }
 
-/* resit drill: People + Processes, People weighted first */
+/* focus drill: People + Processes, People weighted first */
 (function(){
   if(typeof startDrill!=='function') return;
   const origStart = startDrill;
   window.startDrill = function(sec){
-    if(sec==='resit'){
+    if(sec==='focus'){
       let people = QUESTIONS.map((q,i)=>({q,gi:i})).filter(x=>x.q.s==='people'&&!x.q.retired);
       let proc   = QUESTIONS.map((q,i)=>({q,gi:i})).filter(x=>x.q.s==='processes'&&!x.q.retired);
       // shuffle each, weight People heavier by putting it first and taking more of it
@@ -3791,11 +3791,11 @@ if(typeof SECTIONS!=='undefined' && SECTIONS.indexOf('people')===-1){ SECTIONS.p
       proc   = (typeof shuffle==='function'?shuffle(proc):proc);
       // People first (your weakest topic), then Processes — each internally shuffled
       const pool = people.concat(proc);
-      drill = {pool, idx:0, correct:0, answered:false, sec:'resit'};
+      drill = {pool, idx:0, correct:0, answered:false, sec:'focus'};
       const setup = document.getElementById('drillSetup');
       if(setup) setup.classList.add('hidden');
-      // if invoked from resit page, make sure drill area exists by routing through the drill view
-      if(!document.getElementById('drillArea')){ go('drill'); setTimeout(()=>window.startDrill('resit'), 0); return; }
+      // if invoked from the focus page, make sure drill area exists by routing through the drill view
+      if(!document.getElementById('drillArea')){ go('drill'); setTimeout(()=>window.startDrill('focus'), 0); return; }
       if(typeof renderDrill==='function') renderDrill();
       return;
     }

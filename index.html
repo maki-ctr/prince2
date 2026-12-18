@@ -9,22 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%232E75B6%27/%3E%3Cstop offset=%27.7%27 stop-color=%27%231F3864%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2738%27 text-anchor=%27middle%27 font-family=%27-apple-system,Segoe UI,Arial%27 font-weight=%27700%27 font-size=%2724%27 fill=%27%23fff%27%3EP2%3C/text%3E%3Crect x=%2716%27 y=%2747%27 width=%2732%27 height=%274%27 rx=%272%27 fill=%27%23C9A227%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%235E249E%22/%3E%3Cg%20transform%3D%22translate%280.000%200.000%29%20scale%281%29%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M7%2015%2029%2029V54L10%2046Z%20M35%2029%2057%2015%2054%2046%2035%2054Z%22/%3E%3Cpath%20fill%3D%22%23FFD359%22%20fill-rule%3D%22evenodd%22%20d%3D%22M21%2019%2032%208%2043%2019%2032%2024Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <style>
 :root{
   color-scheme: light dark;
   /* system tokens (shared with ai.malickmanso.com) */
-  --canvas:#f5f5f7; --surface:#ffffff; --surface-2:#fafafc; --label:#1d1d1f; --label-2:#6e6e73; --label-3:#86868b;
+  --canvas:#f5f5f7; --surface:#ffffff; --surface-2:#fafafc; --label:#1d1d1f; --label-2:#585862; --label-3:#63636d;
   --sep:#d2d2d7; --sep-soft:#e8e8ed; --fill:#ececf0;
   --green:#1e7b34; --green-tint:#e7f5ec; --red:#b00020; --red-tint:#fdecee;
   --slate:#3d4b5c; --slate-tint:#edf0f4; --teal:#0a6f86; --teal-tint:#e4f3f7;
-  --brand:#1f3864; --brand-2:#2e75b6; --brand-gold:#c9a227;
-  /* PRINCE2 accent: amber, so the two sites are told apart at a glance */
-  --accent:#9a5200; --accent-fill:#a85a00; --accent-tint:#fbf1e3; --on-accent:#ffffff;
-  --ring-track:#e3e3e8; --ring:#a85a00; --ring-done:#28a745;
-  --side-bg:rgba(242,242,245,.82); --side-hover:rgba(0,0,0,.05); --side-active:rgba(168,90,0,.13);
+  --accent:#5e249e; --accent-fill:#652aa6; --accent-tint:#f4edfe; --on-accent:#ffffff;
+  --ring-track:#e3e3e8; --ring:#652aa6; --ring-done:#19763b;
+  --side-bg:rgba(242,242,245,.82); --side-hover:rgba(0,0,0,.05); --side-active:#ebdff9;
   --overlay:rgba(18,20,24,.9);
   --shadow:0 1px 2px rgba(0,0,0,.04),0 2px 10px rgba(0,0,0,.04);
   --shadow-lg:0 2px 6px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.07);
@@ -40,13 +38,13 @@
   --red-soft:var(--red-tint); --green-soft:var(--green-tint);
 }
 @media (prefers-color-scheme:dark){:root{
-  --canvas:#141416; --surface:#1f1f22; --surface-2:#232327; --label:#f5f5f7; --label-2:#a1a1a6; --label-3:#8e8e93;
+  --canvas:#141416; --surface:#1f1f22; --surface-2:#232327; --label:#f5f5f7; --label-2:#b8b8c2; --label-3:#aaaab6;
   --sep:#3a3a3e; --sep-soft:#2c2c30; --fill:#2c2c30;
   --green:#4cd471; --green-tint:#12291a; --red:#ff6b6b; --red-tint:#341618;
   --slate:#b4c2d3; --slate-tint:#1d232b; --teal:#5ccfe6; --teal-tint:#0f2a31;
-  --accent:#ffb340; --accent-fill:#ff9f0a; --accent-tint:#2f2410; --on-accent:#1d1d1f;
-  --ring-track:#333338; --ring:#ff9f0a; --ring-done:#32d74b;
-  --side-bg:rgba(28,28,31,.85); --side-hover:rgba(255,255,255,.06); --side-active:rgba(255,159,10,.18);
+  --accent:#d3b0ff; --accent-fill:#cba5ff; --accent-tint:#342246; --on-accent:#210f35;
+  --ring-track:#333338; --ring:#cba5ff; --ring-done:#50d888;
+  --side-bg:rgba(28,28,31,.85); --side-hover:rgba(255,255,255,.06); --side-active:#40295b;
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 2px 8px rgba(0,0,0,.45);
 }}
 /* diagrams and figures keep a light sheet in both modes, so their colours stay legible */
@@ -70,9 +68,7 @@ code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:.86em}
 .brand{display:flex;gap:12px;align-items:center;padding:0 22px 14px}
 .brand .crest{font-weight:700;font-size:16px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .brand .sub{font-size:13px;color:var(--label-2);margin-top:2px}
-.appicon{width:38px;height:38px;border-radius:10px;flex:none;background:linear-gradient(150deg,var(--brand-2) 0%,var(--brand) 70%);display:grid;place-items:center;color:var(--white);font:700 14px/1 var(--font);letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.18);position:relative}
-.appicon::after{content:"";position:absolute;left:9px;right:9px;bottom:7px;height:2px;border-radius:2px;background:var(--brand-gold)}
-.appicon span{transform:translateY(-2px)}
+.appicon{width:38px;height:38px;flex:none}
 .nav{list-style:none;padding:0 10px}
 .nav-sec{font-size:12px;font-weight:600;color:var(--label-2);padding:16px 12px 5px;list-style:none}
 .nav button{width:100%;text-align:left;background:none;border:none;color:var(--label);font:500 14.5px/1.3 var(--font);letter-spacing:-.01em;padding:7px 10px;min-height:36px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;gap:10px}
@@ -81,6 +77,7 @@ code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:.86em}
 .nav .ico{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--accent)}
 .nav .ico svg{display:block}
 .nav .tag{margin-left:auto;font-size:12px;color:var(--label-2);white-space:nowrap;font-weight:500}
+.nav button.active .tag{color:var(--accent)}
 .sb-foot{padding:18px 22px 0;font-size:12.5px;color:var(--label-2);line-height:1.5}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{display:none}
@@ -298,7 +295,7 @@ details.how>summary::-webkit-details-marker{display:none}
 .sec-choice h4{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:2px}
 .sec-choice .c{font-size:14px;color:var(--label-2)}
 .sec-choice .acc{font-size:13.5px;margin-top:6px;font-weight:600}
-.acc.good{color:var(--green)} .acc.mid{color:var(--accent)} .acc.low{color:var(--red)} .acc.none{color:var(--label-2)}
+.acc.good{color:var(--green)} .acc.mid{color:#915000} .acc.low{color:var(--red)} .acc.none{color:var(--label-2)}
 .timer{font:600 16px/1 var(--mono);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:980px;background:var(--fill);color:var(--label)}
 .timer.warn{background:var(--red-tint);color:var(--red)}
 .timer.extra{background:var(--accent-tint);color:var(--accent)}
@@ -567,7 +564,7 @@ details.how>summary::-webkit-details-marker{display:none}
   .pctm{display:inline}
   .plan-wk .wl{font-size:10.5px}
   .plan-strip{gap:3px}
-  .appicon{width:32px;height:32px;font-size:12.5px;border-radius:8px}
+  .appicon{width:32px;height:32px}
   .q-card{padding:20px 18px}
   .q-text{font-size:19px}
   .fc-text{font-size:21px}
@@ -586,13 +583,19 @@ details.how>summary::-webkit-details-marker{display:none}
 }
 @media print{.sidebar,.tabbar,.topbar,.ref-back{display:none!important}.content{padding:0;max-width:none}}
 
+@media (prefers-color-scheme:dark){
+  .steps li.ok .st,.opt.correct .ltr{color:#102719}
+  .opt.wrong .ltr{color:#321015}
+  .acc.mid{color:#ffb340}
+  .checklist .box.done::before{background-color:#19763b}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#content" id="skip">Skip to content</a>
 <div class="shell">
   <aside class="sidebar" id="sidebar" aria-label="Course menu">
-    <div class="brand"><div class="appicon" aria-hidden="true"><span>P2</span></div><div><div class="crest">PRINCE2 7 Foundation</div><div class="sub">Self-study course</div></div></div>
+    <div class="brand"><img class="appicon" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%235E249E%22/%3E%3Cg%20transform%3D%22translate%286.080%206.890%29%20scale%280.81%29%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M3%2011%2029%2028V58L7%2048Z%20M35%2028%2061%2011%2057%2048%2035%2058Z%22/%3E%3Cpath%20fill%3D%22%23FFD359%22%20fill-rule%3D%22evenodd%22%20d%3D%22M19%2016%2032%204%2045%2016%2032%2023Z%22/%3E%3C/g%3E%3C/svg%3E"><div><div class="crest">PRINCE2 7 Foundation</div><div class="sub">Self-study course</div></div></div>
     <nav aria-label="Course"><ul class="nav" id="nav"></ul></nav>
     <div class="sb-foot">An independent study aid, not affiliated with PeopleCert. Pair it with the official manual and the PeopleCert sample papers.<br><span id="appVersion"></span></div>
   </aside>

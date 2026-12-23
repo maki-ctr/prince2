@@ -30,7 +30,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   /* fixed colours: light diagram sheets, overlays, and white or black on filled marks */
-  --black:#000000; --focus-on-dark:#ff9f0a; --lb-btn:rgba(255,255,255,.92); --lb-chip:rgba(255,255,255,.14); --scrim:rgba(0,0,0,.35); --sheet-2:#f2f2f5; --sheet-3:#f0f0f3; --sheet-4:#f5f5f7; --sheet-amber:#a85a00; --sheet-amber-text:#9a5200; --sheet-amber-tint:#fbf1e3; --sheet-amber-wash:rgba(168,90,0,.06); --sheet-blue:#2e75b6; --sheet-blue-tint:#e8eef6; --sheet-blue-wash:rgba(46,117,182,.06); --sheet-business:#4f7fb0; --sheet-green-tint:#e7f5ec; --sheet-ink:#1d1d1f; --sheet-ink-2:#6e6e73; --sheet-line:#d2d2d7; --sheet-line-soft:#e8e8ed; --sheet-red:#b00020; --sheet-red-tint:#fdecee; --sheet-slate-tint:#edf0f4; --sheet-supplier:#b07a1e; --sheet-teal-tint:#e4f3f7; --sheet-user:#3f8f63; --toast-bg:rgba(29,29,31,.92); --vv-btn:rgba(29,29,31,.72); --vv-btn-hover:rgba(29,29,31,.88); --white:#ffffff;
+  --black:#000000; --focus-on-dark:#ff9f0a; --lb-btn:rgba(255,255,255,.92); --lb-chip:rgba(255,255,255,.14); --scrim:rgba(0,0,0,.35); --sheet-bg:#ffffff; --sheet-2:#f2f2f5; --sheet-3:#f0f0f3; --sheet-4:#f5f5f7; --sheet-amber:#8a5300; --sheet-amber-text:#8a5300; --sheet-amber-tint:#fbf0de; --sheet-amber-wash:rgba(138,83,0,.06); --sheet-blue:#1f3864; --sheet-blue-tint:#e6edf7; --sheet-blue-wash:rgba(31,56,100,.05); --sheet-arrow:#1f3864; --sheet-business:#4f6d94; --sheet-green:#1e7b34; --sheet-green-tint:#e5f4ea; --sheet-ink:#1d1d1f; --sheet-ink-2:#585862; --sheet-line:#d2d2d7; --sheet-line-soft:#e8e8ed; --sheet-red:#b00020; --sheet-red-tint:#fdebee; --sheet-slate:#3d4b5c; --sheet-slate-tint:#e9edf2; --sheet-supplier:#a86a12; --sheet-teal-tint:#e4f3f7; --sheet-user:#2f8a52; --sheet-sel:#5e249e; --sheet-sel-tint:#f4edfe; --sheet-on-fill:#ffffff; --sheet-blend:multiply; --toast-bg:rgba(29,29,31,.92); --vv-btn:rgba(29,29,31,.72); --vv-btn-hover:rgba(29,29,31,.88); --white:#ffffff;
   /* names the course content already uses, mapped onto the system */
   --ink:var(--label); --ink-soft:var(--label-2); --paper:var(--canvas); --paper-2:var(--fill);
   --card:var(--surface); --line:var(--sep); --line-soft:var(--sep-soft);
@@ -46,13 +46,19 @@
   --ring-track:#333338; --ring:#cba5ff; --ring-done:#50d888;
   --side-bg:rgba(28,28,31,.85); --side-hover:rgba(255,255,255,.06); --side-active:#40295b;
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 2px 8px rgba(0,0,0,.45);
+  --sheet-bg:#1f1f22; --sheet-2:#2a2a2e; --sheet-3:#26262a; --sheet-4:#252529;
+  --sheet-amber:#ffbf5c; --sheet-amber-text:#ffbf5c; --sheet-amber-tint:#33260f; --sheet-amber-wash:rgba(255,191,92,.06);
+  --sheet-blue:#9dbcff; --sheet-blue-tint:#1a2438; --sheet-blue-wash:rgba(157,188,255,.05); --sheet-arrow:#9dbcff;
+  --sheet-business:#5a7cab; --sheet-green:#5cd981; --sheet-green-tint:#132a1b; --sheet-ink:#f5f5f7; --sheet-ink-2:#b8b8c2;
+  --sheet-line:#48484e; --sheet-line-soft:#333338; --sheet-red:#ff7b7b; --sheet-red-tint:#3a1a1c; --sheet-slate:#b9c6d6; --sheet-slate-tint:#222a33;
+  --sheet-supplier:#b07a1e; --sheet-teal-tint:#0f2a31; --sheet-user:#2f8a52; --sheet-sel:#d3b0ff; --sheet-sel-tint:#342246; --sheet-blend:normal;
 }}
-/* diagrams and figures keep a light sheet in both modes, so their colours stay legible */
+/* diagrams and figures use their own sheet tokens, light or dark with the system */
 .diagram,.vv-svg,.bp-lb-svg,.vv-stage{
-  color-scheme:light; --label:#1d1d1f; --label-2:#6e6e73; --sep:#d2d2d7; --sep-soft:#e8e8ed; --fill:#f0f0f3;
-  --surface:#ffffff; --accent:#9a5200; --accent-tint:#fbf1e3; --green:#1e7b34; --red:#b00020; --green-tint:#e7f5ec; --red-tint:#fdecee;
-  --ink:var(--label); --ink-soft:var(--label-2); --paper-2:#f2f2f5; --card:#ffffff; --line:var(--sep); --line-soft:var(--sep-soft);
-  --navy:#1f3864; --navy-2:#2e75b6; --gold-soft:#fbf1e3; --gold:#a85a00;
+  --label:var(--sheet-ink); --label-2:var(--sheet-ink-2); --sep:var(--sheet-line); --sep-soft:var(--sheet-line-soft); --fill:var(--sheet-2);
+  --surface:var(--sheet-bg); --accent:var(--sheet-sel); --accent-tint:var(--sheet-sel-tint); --green:var(--sheet-green); --red:var(--sheet-red); --green-tint:var(--sheet-green-tint); --red-tint:var(--sheet-red-tint);
+  --ink:var(--label); --ink-soft:var(--label-2); --paper-2:var(--sheet-2); --card:var(--sheet-bg); --line:var(--sep); --line-soft:var(--sep-soft);
+  --navy:var(--sheet-blue); --navy-2:var(--sheet-arrow); --gold-soft:var(--sheet-amber-tint); --gold:var(--sheet-amber);
   color:var(--label);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -350,32 +356,32 @@ details.how>summary::-webkit-details-marker{display:none}
 .xl-chip:active{transform:scale(.97)}
 
 /* ---------- diagrams (SVG, light sheet) ---------- */
-.diagram{background:var(--white);padding:18px 18px 14px;margin:20px 0;overflow-x:auto}
+.diagram{background:var(--sheet-bg);padding:18px 18px 14px;margin:20px 0;overflow-x:auto}
 .diagram svg{width:100%;height:auto;min-width:520px;display:block}
-.dg-lane{font-size:12px;font-weight:700;fill:var(--sheet-amber-text);letter-spacing:.5px}
+.dg-lane{font-size:12px;font-weight:700;fill:var(--sheet-ink-2);letter-spacing:.2px}
 .dg-phase{font-size:11px;font-weight:600;fill:var(--sheet-ink-2);letter-spacing:1px;text-anchor:middle}
 .dg-box{fill:var(--sheet-2);stroke:var(--sheet-line);stroke-width:1.5;transition:stroke .15s}
-.dg-box.sel{stroke:var(--sheet-amber);stroke-width:3;fill:var(--white)}
-.dg-box.dp,.dg-box.su,.dg-box.exec{fill:var(--sheet-blue-tint)}
+.dg-box.sel{stroke:var(--sheet-sel);stroke-width:3;fill:var(--sheet-bg)}
+/* role colours match the blueprint images: directing navy, managing amber, delivering green, business layer slate */
+.dg-box.dp,.dg-box.exec,.dg-box.t-dir{fill:var(--sheet-blue-tint)}
 .dg-box.dp{stroke:var(--sheet-blue)}
-.dg-box.ip,.dg-box.tm,.dg-box.quality{fill:var(--sheet-green-tint)}
-.dg-box.cs,.dg-box.pm,.dg-box.plan{fill:var(--sheet-amber-tint)}
-.dg-box.mp,.dg-box.risk{fill:var(--sheet-red-tint)}
-.dg-box.sb,.dg-box.corp{fill:var(--sheet-slate-tint)}
-.dg-box.cp{fill:var(--sheet-teal-tint)}
-.dg-box.assure{fill:var(--sheet-amber-tint);stroke:var(--sheet-amber)}
+.dg-box.su,.dg-box.ip,.dg-box.cs,.dg-box.sb,.dg-box.cp,.dg-box.pm,.dg-box.plan,.dg-box.risk,.dg-box.t-man{fill:var(--sheet-amber-tint)}
+.dg-box.mp,.dg-box.tm,.dg-box.quality,.dg-box.t-good{fill:var(--sheet-green-tint)}
+.dg-box.corp{fill:var(--sheet-slate-tint)}
+.dg-box.t-bad{fill:var(--sheet-red-tint)}
+.dg-box.assure{fill:var(--sheet-bg);stroke:var(--sheet-blue);stroke-dasharray:4 3}
 .dg-box.support{fill:var(--sheet-3)}
 .dg-lbl{font-size:13px;font-weight:600;fill:var(--sheet-ink);text-anchor:middle;dominant-baseline:middle}
 .dg-lbl2{font-size:12px;font-weight:600;fill:var(--sheet-ink);text-anchor:middle}
 .dg-sub{font-size:10.5px;fill:var(--sheet-ink-2);text-anchor:middle}
 .dg-sub2{font-size:10px;fill:var(--sheet-ink-2);text-anchor:middle}
-.dg-step{font-size:15px;font-weight:800;fill:var(--sheet-amber)}
+.dg-step{font-size:15px;font-weight:800;fill:var(--sheet-amber-text)}
 .dg-mini{font-size:10px;fill:var(--sheet-ink-2)}
 .dg-hint{font-size:13px;color:var(--sheet-ink-2);text-align:center;margin-top:10px}
 .dg-detail{margin-top:12px}
 .dg-card{background:var(--sheet-4);border-radius:var(--r-md);padding:14px 18px}
 .dg-card-h{font-size:17px;font-weight:600;color:var(--sheet-ink)}
-.dg-card-t{font-size:13px;color:var(--sheet-amber-text);font-weight:600;margin:2px 0 8px}
+.dg-card-t{font-size:13px;color:var(--sheet-ink-2);font-weight:600;margin:2px 0 8px}
 .dg-card p{margin:0 0 8px;font-size:15px}
 .dg-card-o{font-size:14px;color:var(--sheet-ink-2)}
 /* people ecosystem map */
@@ -385,35 +391,35 @@ details.how>summary::-webkit-details-marker{display:none}
 .pe-outer-lbl{font-size:12px;font-weight:700;fill:var(--sheet-blue);letter-spacing:.5px}
 .pe-outer-sub{font-size:10px;fill:var(--sheet-ink-2)}
 .pe-inner-lbl{font-size:11px;font-weight:700;fill:var(--sheet-amber-text);text-anchor:middle;letter-spacing:.5px}
-.pe-circle{opacity:.85;cursor:pointer;transition:opacity .15s;mix-blend-mode:multiply}
+.pe-circle{opacity:.85;cursor:pointer;transition:opacity .15s;mix-blend-mode:var(--sheet-blend)}
 .pe-circle:hover{opacity:.95}
 .pe-circle.pe-sel{stroke:var(--sheet-ink);stroke-width:3.5}
 .pe-business{fill:var(--sheet-business)}.pe-user{fill:var(--sheet-user)}.pe-supplier{fill:var(--sheet-supplier)}
-.pe-cl{font-size:13px;font-weight:700;fill:var(--white);text-anchor:middle;pointer-events:none}
-.pe-cl-sm{font-size:10px;fill:var(--white);text-anchor:middle;pointer-events:none;opacity:.92}
+.pe-cl{font-size:13px;font-weight:700;fill:var(--sheet-on-fill,#fff);text-anchor:middle;pointer-events:none}
+.pe-cl-sm{font-size:10px;fill:var(--sheet-on-fill,#fff);text-anchor:middle;pointer-events:none;opacity:.92}
 .pe-dot{fill:var(--sheet-blue);cursor:pointer;transition:fill .15s}
-.pe-dot:hover,.pe-dot.pe-sel{fill:var(--sheet-amber)}
+.pe-dot:hover,.pe-dot.pe-sel{fill:var(--sheet-sel)}
 .pe-dot.pe-sel{stroke:var(--sheet-ink);stroke-width:2}
 .pe-rel{stroke:var(--sheet-blue);stroke-width:1;opacity:.4}
 .pe-legend{font-size:11px;fill:var(--sheet-ink-2)}
 /* role relationship map */
 .rm-diagram svg{min-width:600px}
-.rm-lane{font-size:11px;font-weight:700;fill:var(--sheet-amber-text);letter-spacing:.5px}
-.rm-board-label{font-size:10.5px;font-weight:700;fill:var(--sheet-amber-text);text-anchor:middle;letter-spacing:1px}
+.rm-lane{font-size:11px;font-weight:700;fill:var(--sheet-ink-2);letter-spacing:.2px}
+.rm-board-label{font-size:10.5px;font-weight:700;fill:var(--sheet-blue);text-anchor:middle;letter-spacing:1px}
 .rm-box{fill:var(--sheet-2);stroke:var(--sheet-line);stroke-width:1.5;cursor:pointer;transition:stroke .15s}
 .rm-box:hover{stroke:var(--sheet-blue);stroke-width:2.4}
-.rm-box.rm-sel{stroke:var(--sheet-amber);stroke-width:3.4}
-.rm-box.corp{fill:var(--sheet-slate-tint)}.rm-box.exec,.rm-box.ss{fill:var(--sheet-blue-tint)}.rm-box.su,.rm-box.tm{fill:var(--sheet-green-tint)}
-.rm-box.pm{fill:var(--sheet-amber-tint)}.rm-box.assure,.rm-box.ca{fill:var(--sheet-amber-tint);stroke:var(--sheet-amber)}
+.rm-box.rm-sel{stroke:var(--sheet-sel);stroke-width:3.4}
+.rm-box.corp{fill:var(--sheet-slate-tint)}.rm-box.exec,.rm-box.ss,.rm-box.su{fill:var(--sheet-blue-tint)}.rm-box.tm{fill:var(--sheet-green-tint)}
+.rm-box.pm{fill:var(--sheet-amber-tint)}.rm-box.assure,.rm-box.ca{fill:var(--sheet-bg);stroke:var(--sheet-blue);stroke-dasharray:4 3}
 .rm-box.support{fill:var(--sheet-3)}
 .rm-lbl{font-size:13px;font-weight:600;fill:var(--sheet-ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .rm-lbl-sm{font-size:11.5px;font-weight:600;fill:var(--sheet-ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .rm-legend{font-size:10.5px;fill:var(--sheet-ink-2)}
 .rm-hint{font-size:13px;color:var(--sheet-ink-2);text-align:center;margin-top:10px}
 .rm-detail{margin-top:14px;min-height:10px}
-.rm-card{overflow:hidden;background:var(--white);box-shadow:none;border:1px solid var(--sheet-line-soft)}
+.rm-card{overflow:hidden;background:var(--sheet-bg);box-shadow:none;border:1px solid var(--sheet-line-soft)}
 .rm-card-h{background:var(--sheet-4);color:var(--sheet-ink);padding:13px 18px;font-size:18px;font-weight:600;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.rm-interest{font-size:12px;font-weight:600;color:var(--sheet-amber-text)}
+.rm-interest{font-size:12px;font-weight:600;color:var(--sheet-ink-2)}
 .rm-rows{padding:6px 0}
 .rm-row{display:flex;gap:14px;padding:11px 18px;border-top:1px solid var(--sheet-line-soft);font-size:15px;line-height:1.5}
 .rm-row:first-child{border-top:none}
@@ -504,7 +510,7 @@ details.how>summary::-webkit-details-marker{display:none}
 .vv-count{color:var(--label-2);font-weight:500;font-size:13px}
 .vv-stage{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--sheet-2);cursor:zoom-in;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
 .vv-stage img{width:100%;height:100%;object-fit:contain;display:block}
-.vv-svg{width:100%;max-height:100%;overflow:hidden;padding:8px;background:var(--white)}
+.vv-svg{width:100%;max-height:100%;overflow:hidden;padding:8px;background:var(--sheet-bg)}
 .vv-svg .diagram{margin:0;box-shadow:none}
 .vv-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:var(--vv-btn);cursor:pointer;display:grid;place-items:center;font-size:0;color:transparent}
 .vv-nav::before{content:"";width:9px;height:9px;border-left:2.5px solid var(--white);border-bottom:2.5px solid var(--white);transform:translateX(2px) rotate(45deg)}
@@ -1029,13 +1035,13 @@ function diagOrg(){
       <text x="370" y="48" class="dg-lbl">Business layer</text>
 
       <!-- board container -->
-      <rect x="160" y="96" width="420" height="74" rx="12" fill="none" stroke="var(--gold)" stroke-dasharray="5 4"/>
-      <text x="370" y="112" class="dg-phase" fill="var(--gold)">PROJECT BOARD · 3 interests</text>
+      <rect x="160" y="96" width="420" height="74" rx="12" fill="none" stroke="var(--navy)" stroke-dasharray="5 4"/>
+      <text x="370" y="112" class="dg-phase" fill="var(--navy)">Project board · 3 interests</text>
       <rect class="dg-box exec" x="175" y="120" width="120" height="40" rx="8" data-role="EXEC"/>
       <text x="235" y="145" class="dg-lbl">Executive</text>
-      <rect class="dg-box su" x="305" y="120" width="120" height="40" rx="8" data-role="SU"/>
+      <rect class="dg-box exec" x="305" y="120" width="120" height="40" rx="8" data-role="SU"/>
       <text x="365" y="145" class="dg-lbl">Senior User</text>
-      <rect class="dg-box cp" x="435" y="120" width="130" height="40" rx="8" data-role="SS"/>
+      <rect class="dg-box exec" x="435" y="120" width="130" height="40" rx="8" data-role="SS"/>
       <text x="500" y="145" class="dg-lbl">Senior Supplier</text>
 
       <!-- assurance (side, dashed to board) -->
@@ -1128,7 +1134,7 @@ function diagChange(){
       <rect class="dg-box cs" x="${x}" y="80" width="118" height="48" rx="10"/>
       <text x="${x+59}" y="109" class="dg-lbl">${s}</text>
       ${i<4?`<line x1="${x+118}" y1="104" x2="${x+138}" y2="104" stroke="var(--navy-2)" stroke-width="2" marker-end="url(#arr3)"/>`:''}`;}).join('')}
-    <text x="360" y="36" class="dg-phase">An ISSUE has happened →</text>
+    <text x="360" y="36" class="dg-phase">An issue has happened →</text>
     <text x="125" y="165" class="dg-mini">log it</text>
     <text x="265" y="165" class="dg-mini">impact on objectives,</text><text x="265" y="178" class="dg-mini">Business Case, risk</text>
     <text x="405" y="165" class="dg-mini">options +</text><text x="405" y="178" class="dg-mini">recommendation</text>
@@ -1158,9 +1164,9 @@ function diagQuality(){
 function diagValueChain(){
   return `<div class="diagram"><svg viewBox="0 0 600 140" ${SVGNS} role="img" aria-label="Output outcome benefit value chain">
     <defs><marker id="arr5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--gold)"/></marker></defs>
-    ${[['Output','the product\nthe project builds','ip'],
-       ['Outcome','the change from\nusing the output','cs'],
-       ['Benefit','measurable\nimprovement','plan']]
+    ${[['Output','the product\nthe project builds','t-man'],
+       ['Outcome','the change from\nusing the output','t-good'],
+       ['Benefit','measurable\nimprovement','t-good']]
       .map((s,i)=>{const x=30+i*190;return `
       <rect class="dg-box ${s[2]}" x="${x}" y="30" width="150" height="64" rx="11"/>
       <text x="${x+75}" y="56" class="dg-lbl">${s[0]}</text>
@@ -1173,13 +1179,13 @@ function diagValueChain(){
 /* ---- 8. Risk procedure (static loop) ---- */
 function diagRisk(){
   return `<div class="diagram"><svg viewBox="0 0 720 150" ${SVGNS} role="img" aria-label="Risk management procedure">
-    <defs><marker id="arr6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--red)"/></marker></defs>
+    <defs><marker id="arr6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--gold)"/></marker></defs>
     ${[['Identify','context + risks'],['Assess','probability,\nimpact, proximity'],['Plan','choose responses'],['Implement','owners + action owners']]
       .map((s,i)=>{const x=20+i*150;return `
       <rect class="dg-box risk" x="${x}" y="34" width="130" height="58" rx="10"/>
       <text x="${x+65}" y="60" class="dg-lbl">${s[0]}</text>
       <text x="${x+65}" y="78" class="dg-sub2">${s[1].split('\n').map((l,j)=>`<tspan x="${x+65}" dy="${j?11:0}">${l}</tspan>`).join('')}</text>
-      ${i<3?`<line x1="${x+130}" y1="63" x2="${x+148}" y2="63" stroke="var(--red)" stroke-width="2.5" marker-end="url(#arr6)"/>`:''}`;}).join('')}
+      ${i<3?`<line x1="${x+130}" y1="63" x2="${x+148}" y2="63" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#arr6)"/>`:''}`;}).join('')}
     <text x="360" y="125" class="dg-mini" text-anchor="middle">Communicate runs throughout all four steps — not just at the end.</text>
   </svg></div>`;
 }
@@ -1225,8 +1231,8 @@ function diagRoleMap(){
       <text x="380" y="44" class="rm-lbl">Business layer (commissioning)</text>
 
       <!-- Board container -->
-      <rect x="150" y="92" width="460" height="86" rx="13" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <text x="380" y="110" class="rm-board-label">PROJECT BOARD · directs, does not manage</text>
+      <rect x="150" y="92" width="460" height="86" rx="13" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="380" y="110" class="rm-board-label">Project board · directs, does not manage</text>
       <rect class="rm-box exec" x="166" y="122" width="134" height="44" rx="9" data-rm="EXEC"/>
       <text x="233" y="148" class="rm-lbl">Executive</text>
       <rect class="rm-box su" x="313" y="122" width="134" height="44" rx="9" data-rm="SU"/>
@@ -1371,12 +1377,12 @@ function diagPeople(){
       </defs>
       <!-- organizational ecosystem (outer) -->
       <ellipse cx="300" cy="210" rx="285" ry="190" class="pe-org"/>
-      <text x="90" y="48" class="pe-outer-lbl">ORGANIZATIONAL ECOSYSTEM</text>
+      <text x="90" y="48" class="pe-outer-lbl">Organizational ecosystem</text>
       <text x="90" y="64" class="pe-outer-sub">the whole environment the project sits in</text>
 
       <!-- project ecosystem (inner) -->
       <ellipse cx="330" cy="225" rx="180" ry="135" class="pe-proj"/>
-      <text x="330" y="118" class="pe-inner-lbl">PROJECT ECOSYSTEM</text>
+      <text x="330" y="118" class="pe-inner-lbl">Project ecosystem</text>
 
       <!-- three interests as overlapping nodes -->
       <circle cx="268" cy="205" r="58" class="pe-circle pe-business" data-pe="BUSINESS"/>
@@ -1433,20 +1439,20 @@ function pePick(code){
 function diagChangeTransition(){
   return `<div class="diagram"><svg viewBox="0 0 720 230" ${SVGNS} role="img" aria-label="Change transition current to target state">
     <defs><marker id="ct" markerWidth="10" markerHeight="10" refX="8" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="var(--green)"/></marker></defs>
-    <rect class="dg-box" x="30" y="40" width="160" height="60" rx="11" fill="#efe2dd"/>
+    <rect class="dg-box t-bad" x="30" y="40" width="160" height="60" rx="11"/>
     <text x="110" y="66" class="dg-lbl">Current state</text><text x="110" y="84" class="dg-sub2">business as usual</text>
-    <rect class="dg-box" x="280" y="40" width="160" height="60" rx="11" fill="#f0e7d4"/>
+    <rect class="dg-box t-man" x="280" y="40" width="160" height="60" rx="11"/>
     <text x="360" y="66" class="dg-lbl">Transition</text><text x="360" y="84" class="dg-sub2">change management approach</text>
-    <rect class="dg-box" x="530" y="40" width="160" height="60" rx="11" fill="#e3ecdf"/>
+    <rect class="dg-box t-good" x="530" y="40" width="160" height="60" rx="11"/>
     <text x="610" y="66" class="dg-lbl">Target state</text><text x="610" y="84" class="dg-sub2">adopted &amp; embedded</text>
     <line x1="190" y1="70" x2="278" y2="70" stroke="var(--green)" stroke-width="2.5" marker-end="url(#ct)"/>
     <line x1="440" y1="70" x2="528" y2="70" stroke="var(--green)" stroke-width="2.5" marker-end="url(#ct)"/>
     <text x="360" y="140" class="dg-phase">The three people areas drive the transition</text>
-    <rect class="dg-box" x="40" y="155" width="200" height="46" rx="9" fill="#e7eef5"/>
+    <rect class="dg-box t-dir" x="40" y="155" width="200" height="46" rx="9"/>
     <text x="140" y="182" class="dg-lbl2">Leading successful change</text>
-    <rect class="dg-box" x="260" y="155" width="200" height="46" rx="9" fill="#e7eef5"/>
+    <rect class="dg-box t-dir" x="260" y="155" width="200" height="46" rx="9"/>
     <text x="360" y="182" class="dg-lbl2">Leading successful teams</text>
-    <rect class="dg-box" x="480" y="155" width="200" height="46" rx="9" fill="#e7eef5"/>
+    <rect class="dg-box t-dir" x="480" y="155" width="200" height="46" rx="9"/>
     <text x="580" y="182" class="dg-lbl2">Communication (two-way)</text>
   </svg><div class="dg-hint">The product can be built while the organisation is still unready to use it — adoption is a separate track. Change management = moving people current → target state.</div></div>`;
 }
@@ -1513,7 +1519,7 @@ function load(){
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} }
 
 /* ---------- Navigation (v2: sidebar, tab bar, hash routing with anchors) ---------- */
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const VIEWS = [
   {id:'dashboard', label:'Today', ico:'home', group:'top', title:'Today'},
   {id:'principles', label:'Principles', group:'Learn', title:'The 7 principles'},
@@ -3333,6 +3339,10 @@ RENDER.videos = (c)=>{
 
 /* ---------------- VISUAL BLUEPRINT (image gallery + in-context embeds) ---------------- */
 const BP_PATH = 'img/blueprint/';
+/* each blueprint image has a dark version in img/blueprint/dark/, picked with the system appearance */
+const BP_DARK = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : {matches:false};
+const bpSrc = f => BP_PATH + (BP_DARK.matches ? 'dark/' : '') + f + '.jpg';
+if(BP_DARK.addEventListener) BP_DARK.addEventListener('change', ()=>document.querySelectorAll('img[data-bp]').forEach(i=>{ i.src=bpSrc(i.dataset.bp); }));
 const BLUEPRINTS = [
   {f:'00-framework-overview', t:"PRINCE2 7 at a glance", d:"The five integrated elements and how they link through people, project versus business as usual, the five project characteristics and the three people areas."},
   {f:'20-how-it-connects', t:"How it all connects", d:"Each principle, the practice that puts it into action, and the processes where it shows up."},
@@ -3363,7 +3373,7 @@ function bpFigure(slug, caption){
   const b = BLUEPRINTS.find(x=>x.f===slug);
   const cap = caption || (b ? b.t : '');
   return `<figure class="bp-fig" onclick="App.bpZoom('${slug}')">
-    <img src="${BP_PATH}${slug}.jpg" alt="${cap.replace(/"/g,'&quot;')}" loading="lazy">
+    <img src="${bpSrc(slug)}" data-bp="${slug}" alt="${cap.replace(/"/g,'&quot;')}" loading="lazy">
     ${cap?`<figcaption>${cap} <span class="bp-expand">Tap to enlarge</span></figcaption>`:''}
   </figure>`;
 }
@@ -3404,7 +3414,7 @@ function bpItems(){ return bpSet || BLUEPRINTS; }
 function bpRender(){
   const box=bpBox(), set=bpItems(), n=set.length, b=set[bpIdx];
   const media = b.f
-    ? `<img src="${BP_PATH}${b.f}.jpg" alt="${b.t.replace(/"/g,'&quot;')}">`
+    ? `<img src="${bpSrc(b.f)}" data-bp="${b.f}" alt="${b.t.replace(/"/g,'&quot;')}">`
     : `<div class="bp-lb-svg">${VV_FN[b.svg]()}</div>`;
   const nav = n>1;
   const hasQ = !!(b.f && bpqItems(b.f).length);
@@ -3420,7 +3430,7 @@ function bpRender(){
     ${hasQ?`<div class="bp-lb-side">${bpqHTML(b.f,true)}</div>`:''}
     <button class="bp-lb-close" type="button" aria-label="Close">✕</button>
   </div>`;
-  if(nav) [1,-1].forEach(d=>{ const x=set[(bpIdx+d+n)%n]; if(x.f){ const p=new Image(); p.src=BP_PATH+x.f+'.jpg'; } });
+  if(nav) [1,-1].forEach(d=>{ const x=set[(bpIdx+d+n)%n]; if(x.f){ const p=new Image(); p.src=bpSrc(x.f); } });
 }
 function bpZoom(slug){
   bpSet=null; bpSetKey=null;
@@ -3653,7 +3663,7 @@ function vvInner(n){
   const items=vvItems(n), len=items.length;
   const i=Math.min(vvIdx[n]||0,len-1), it=items[i];
   const media = it.f
-    ? `<img src="${BP_PATH}${it.f}.jpg" alt="${it.t.replace(/"/g,'&quot;')}" loading="lazy">`
+    ? `<img src="${bpSrc(it.f)}" data-bp="${it.f}" alt="${it.t.replace(/"/g,'&quot;')}" loading="lazy">`
     : `<div class="vv-svg">${VV_FN[it.svg]()}</div>`;
   const nav = len>1;
   return `
@@ -3665,7 +3675,7 @@ function vvInner(n){
     </div>
     <div class="vv-cap"><b>${it.t}</b>${it.d}<span class="vv-hint">Tap to enlarge</span></div>
     ${it.f?bpqHTML(it.f,false):''}
-    ${nav?`<div class="vv-thumbs">${items.map((x,k)=>`<button type="button" class="vv-th${k===i?' on':''}" aria-label="${x.t.replace(/"/g,'&quot;')}" onclick="App.vvGo('${n}',${k})">${x.f?`<img src="${BP_PATH}${x.f}.jpg" alt="" loading="lazy">`:`<span>${x.t}</span>`}</button>`).join('')}</div>`:''}`;
+    ${nav?`<div class="vv-thumbs">${items.map((x,k)=>`<button type="button" class="vv-th${k===i?' on':''}" aria-label="${x.t.replace(/"/g,'&quot;')}" onclick="App.vvGo('${n}',${k})">${x.f?`<img src="${bpSrc(x.f)}" data-bp="${x.f}" alt="" loading="lazy">`:`<span>${x.t}</span>`}</button>`).join('')}</div>`:''}`;
 }
 function vvRefresh(n){ const el=document.getElementById('vv-'+n); if(el) el.innerHTML=vvInner(n); }
 function vvStep(n,d){ const len=vvItems(n).length; vvIdx[n]=((vvIdx[n]||0)+d+len)%len; vvRefresh(n); }
@@ -3693,7 +3703,7 @@ RENDER.gallery = (c)=>{
     <div class="bp-grid">
       ${BLUEPRINTS.map(b=>`
         <button type="button" class="bp-card" onclick="App.bpZoom('${b.f}')">
-          <img src="${BP_PATH}${b.f}.jpg" alt="" loading="lazy">
+          <img src="${bpSrc(b.f)}" data-bp="${b.f}" alt="" loading="lazy">
           <span class="bp-card-body">
             <span class="h4" style="display:block;font-size:16px;font-weight:600;letter-spacing:-.015em;margin-bottom:4px">${b.t}</span>
             <span style="display:block;font-size:14px;color:var(--label-2);line-height:1.45">${b.d}</span>
